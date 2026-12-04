@@ -85,7 +85,8 @@ To request GPT-6.1 Sol's Ultrafast mode, pass `'service_tier' => 'ultrafast'` in
 ## Agents API
 
 The beta Agents API provides the managed Codex harness, durable sessions, hosted environments, artifacts, subagents,
-vaults, and scheduled automations. The SDK applies the required `OpenAI-Beta: agents=v1` header automatically.
+vaults, scheduled automations, and history and memory stores. The SDK applies the required `OpenAI-Beta: agents=v1`
+header automatically.
 
 ```php
 $openAI->createAgentSession(
@@ -309,6 +310,9 @@ also read `MCP_BEARER_TOKEN`; the vault update example accepts `OPENAI_VAULT_ID`
 dedicated identity variables; X.509 examples also require `OPENAI_CLIENT_CERT` and `OPENAI_CLIENT_KEY`. Keep all
 secrets in `.env` and never commit it.
 
+Review organization policy changes and health alert rules before running the corresponding admin examples.
+Health alert rules use `expected_version` for updates and deletes; memory notes use `expected_revision`.
+
 ## Supported Methods
 
 The catalog follows the current [OpenAI API reference](https://developers.openai.com/api/reference). Evals and
@@ -334,9 +338,11 @@ registered separately from their stable counterparts.
 | `createExternalStorage` | `POST /organization/external_storage` | `json` | [PHP](examples/administration/external-storage/createExternalStorage.php) |
 | `createGroup` | `POST /organization/groups` | `json` | [PHP](examples/administration/org-groups/createGroup.php) |
 | `createInvite` | `POST /organization/invites` | `json` | [PHP](examples/administration/invites/createInvite.php) |
+| `createOrganizationHealthAlertRule` | `POST /organization/health/alert_rules` | `json` | [PHP](examples/administration/organization-health-alerts/createOrganizationHealthAlertRule.php) |
 | `createOrganizationRole` | `POST /organization/roles` | `json` | [PHP](examples/administration/org-roles/createOrganizationRole.php) |
 | `createOrganizationSpendAlert` | `POST /organization/spend_alerts` | `json` | [PHP](examples/administration/org-spend-alerts/createOrganizationSpendAlert.php) |
 | `createProject` | `POST /organization/projects` | `json` | [PHP](examples/administration/projects/createProject.php) |
+| `createProjectHealthAlertRule` | `POST /organization/projects/{project_id}/health/alert_rules` | `json` | [PHP](examples/administration/project-health-alerts/createProjectHealthAlertRule.php) |
 | `createProjectRole` | `POST /projects/{project_id}/roles` | `json` | [PHP](examples/administration/project-roles/createProjectRole.php) |
 | `createProjectServiceAccount` | `POST /organization/projects/{project_id}/service_accounts` | `json` | [PHP](examples/administration/project-service-accounts/createProjectServiceAccount.php) |
 | `createProjectServiceAccountApiKey` | `POST /organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys` | `json` | [PHP](examples/administration/project-service-accounts/createProjectServiceAccountApiKey.php) |
@@ -352,10 +358,12 @@ registered separately from their stable counterparts.
 | `deleteExternalStorage` | `DELETE /organization/external_storage/{external_storage_id}` | `none` | [PHP](examples/administration/external-storage/deleteExternalStorage.php) |
 | `deleteGroup` | `DELETE /organization/groups/{group_id}` | `none` | [PHP](examples/administration/org-groups/deleteGroup.php) |
 | `deleteInvite` | `DELETE /organization/invites/{invite_id}` | `none` | [PHP](examples/administration/invites/deleteInvite.php) |
+| `deleteOrganizationHealthAlertRule` | `DELETE /organization/health/alert_rules/{alert_rule_id}` | `none` | [PHP](examples/administration/organization-health-alerts/deleteOrganizationHealthAlertRule.php) |
 | `deleteOrganizationRole` | `DELETE /organization/roles/{role_id}` | `none` | [PHP](examples/administration/org-roles/deleteOrganizationRole.php) |
 | `deleteOrganizationSpendAlert` | `DELETE /organization/spend_alerts/{alert_id}` | `none` | [PHP](examples/administration/org-spend-alerts/deleteOrganizationSpendAlert.php) |
 | `deleteOrganizationSpendLimit` | `DELETE /organization/spend_limit` | `none` | [PHP](examples/administration/org-spend-limits/deleteOrganizationSpendLimit.php) |
 | `deleteProjectApiKey` | `DELETE /organization/projects/{project_id}/api_keys/{api_key_id}` | `none` | [PHP](examples/administration/project-api-keys/deleteProjectApiKey.php) |
+| `deleteProjectHealthAlertRule` | `DELETE /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}` | `none` | [PHP](examples/administration/project-health-alerts/deleteProjectHealthAlertRule.php) |
 | `deleteProjectModelPermissions` | `DELETE /organization/projects/{project_id}/model_permissions` | `none` | [PHP](examples/administration/project-model-permissions/deleteProjectModelPermissions.php) |
 | `deleteProjectRole` | `DELETE /projects/{project_id}/roles/{role_id}` | `none` | [PHP](examples/administration/project-roles/deleteProjectRole.php) |
 | `deleteProjectServiceAccount` | `DELETE /organization/projects/{project_id}/service_accounts/{service_account_id}` | `none` | [PHP](examples/administration/project-service-accounts/deleteProjectServiceAccount.php) |
@@ -387,12 +395,14 @@ registered separately from their stable counterparts.
 | `listGroupUsers` | `GET /organization/groups/{group_id}/users` | `none` | [PHP](examples/administration/org-groups/listGroupUsers.php) |
 | `listGroups` | `GET /organization/groups` | `none` | [PHP](examples/administration/org-groups/listGroups.php) |
 | `listInvites` | `GET /organization/invites` | `none` | [PHP](examples/administration/invites/listInvites.php) |
+| `listOrganizationHealthAlertRules` | `GET /organization/health/alert_rules` | `none` | [PHP](examples/administration/organization-health-alerts/listOrganizationHealthAlertRules.php) |
 | `listOrganizationRoles` | `GET /organization/roles` | `none` | [PHP](examples/administration/org-roles/listOrganizationRoles.php) |
 | `listOrganizationSpendAlerts` | `GET /organization/spend_alerts` | `none` | [PHP](examples/administration/org-spend-alerts/listOrganizationSpendAlerts.php) |
 | `listProjectApiKeys` | `GET /organization/projects/{project_id}/api_keys` | `none` | [PHP](examples/administration/project-api-keys/listProjectApiKeys.php) |
 | `listProjectCertificates` | `GET /organization/projects/{project_id}/certificates` | `none` | [PHP](examples/administration/certificates/listProjectCertificates.php) |
 | `listProjectGroupRoles` | `GET /projects/{project_id}/groups/{group_id}/roles` | `none` | [PHP](examples/administration/project-groups/listProjectGroupRoles.php) |
 | `listProjectGroups` | `GET /organization/projects/{project_id}/groups` | `none` | [PHP](examples/administration/project-groups/listProjectGroups.php) |
+| `listProjectHealthAlertRules` | `GET /organization/projects/{project_id}/health/alert_rules` | `none` | [PHP](examples/administration/project-health-alerts/listProjectHealthAlertRules.php) |
 | `listProjectRateLimits` | `GET /organization/projects/{project_id}/rate_limits` | `none` | [PHP](examples/administration/rate-limits/listProjectRateLimits.php) |
 | `listProjectRoles` | `GET /projects/{project_id}/roles` | `none` | [PHP](examples/administration/project-roles/listProjectRoles.php) |
 | `listProjectServiceAccounts` | `GET /organization/projects/{project_id}/service_accounts` | `none` | [PHP](examples/administration/project-service-accounts/listProjectServiceAccounts.php) |
@@ -420,8 +430,13 @@ registered separately from their stable counterparts.
 | `retrieveGroupRole` | `GET /organization/groups/{group_id}/roles/{role_id}` | `none` | [PHP](examples/administration/org-groups/retrieveGroupRole.php) |
 | `retrieveGroupUser` | `GET /organization/groups/{group_id}/users/{user_id}` | `none` | [PHP](examples/administration/org-groups/retrieveGroupUser.php) |
 | `retrieveInvite` | `GET /organization/invites/{invite_id}` | `none` | [PHP](examples/administration/invites/retrieveInvite.php) |
+| `retrieveOrganizationApiKeySettings` | `GET /organization/api_key_settings` | `none` | [PHP](examples/administration/organization-api-key-settings/retrieveOrganizationApiKeySettings.php) |
 | `retrieveOrganizationDataRetention` | `GET /organization/data_retention` | `none` | [PHP](examples/administration/org-data-retention/retrieveOrganizationDataRetention.php) |
+| `retrieveOrganizationHealthAlert` | `GET /organization/health/alerts/{alert_id}` | `none` | [PHP](examples/administration/organization-health-alerts/retrieveOrganizationHealthAlert.php) |
+| `retrieveOrganizationHealthAlertRule` | `GET /organization/health/alert_rules/{alert_rule_id}` | `none` | [PHP](examples/administration/organization-health-alerts/retrieveOrganizationHealthAlertRule.php) |
+| `retrieveOrganizationProfile` | `GET /organization` | `none` | [PHP](examples/administration/organization-profile/retrieveOrganizationProfile.php) |
 | `retrieveOrganizationRole` | `GET /organization/roles/{role_id}` | `none` | [PHP](examples/administration/org-roles/retrieveOrganizationRole.php) |
+| `retrieveOrganizationServiceTierSettings` | `GET /organization/service_tier_settings` | `none` | [PHP](examples/administration/organization-service-tier-settings/retrieveOrganizationServiceTierSettings.php) |
 | `retrieveOrganizationSpendAlert` | `GET /organization/spend_alerts/{alert_id}` | `none` | [PHP](examples/administration/org-spend-alerts/retrieveOrganizationSpendAlert.php) |
 | `retrieveOrganizationSpendLimit` | `GET /organization/spend_limit` | `none` | [PHP](examples/administration/org-spend-limits/retrieveOrganizationSpendLimit.php) |
 | `retrieveProject` | `GET /organization/projects/{project_id}` | `none` | [PHP](examples/administration/projects/retrieveProject.php) |
@@ -429,6 +444,8 @@ registered separately from their stable counterparts.
 | `retrieveProjectDataRetention` | `GET /organization/projects/{project_id}/data_retention` | `none` | [PHP](examples/administration/project-data-retention/retrieveProjectDataRetention.php) |
 | `retrieveProjectGroup` | `GET /organization/projects/{project_id}/groups/{group_id}` | `none` | [PHP](examples/administration/project-groups/retrieveProjectGroup.php) |
 | `retrieveProjectGroupRole` | `GET /projects/{project_id}/groups/{group_id}/roles/{role_id}` | `none` | [PHP](examples/administration/project-groups/retrieveProjectGroupRole.php) |
+| `retrieveProjectHealthAlert` | `GET /organization/projects/{project_id}/health/alerts/{alert_id}` | `none` | [PHP](examples/administration/project-health-alerts/retrieveProjectHealthAlert.php) |
+| `retrieveProjectHealthAlertRule` | `GET /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}` | `none` | [PHP](examples/administration/project-health-alerts/retrieveProjectHealthAlertRule.php) |
 | `retrieveProjectHostedToolPermissions` | `GET /organization/projects/{project_id}/hosted_tool_permissions` | `none` | [PHP](examples/administration/project-hosted-tool-permissions/retrieveProjectHostedToolPermissions.php) |
 | `retrieveProjectModelPermissions` | `GET /organization/projects/{project_id}/model_permissions` | `none` | [PHP](examples/administration/project-model-permissions/retrieveProjectModelPermissions.php) |
 | `retrieveProjectRole` | `GET /projects/{project_id}/roles/{role_id}` | `none` | [PHP](examples/administration/project-roles/retrieveProjectRole.php) |
@@ -447,12 +464,17 @@ registered separately from their stable counterparts.
 | `unassignProjectUserRole` | `DELETE /projects/{project_id}/users/{user_id}/roles/{role_id}` | `none` | [PHP](examples/administration/project-users/unassignProjectUserRole.php) |
 | `unassignUserRole` | `DELETE /organization/users/{user_id}/roles/{role_id}` | `none` | [PHP](examples/administration/org-users/unassignUserRole.php) |
 | `updateGroup` | `POST /organization/groups/{group_id}` | `json` | [PHP](examples/administration/org-groups/updateGroup.php) |
+| `updateOrganizationApiKeySettings` | `POST /organization/api_key_settings` | `json` | [PHP](examples/administration/organization-api-key-settings/updateOrganizationApiKeySettings.php) |
 | `updateOrganizationDataRetention` | `POST /organization/data_retention` | `json` | [PHP](examples/administration/org-data-retention/updateOrganizationDataRetention.php) |
+| `updateOrganizationHealthAlertRule` | `POST /organization/health/alert_rules/{alert_rule_id}` | `json` | [PHP](examples/administration/organization-health-alerts/updateOrganizationHealthAlertRule.php) |
+| `updateOrganizationProfile` | `POST /organization` | `json` | [PHP](examples/administration/organization-profile/updateOrganizationProfile.php) |
 | `updateOrganizationRole` | `POST /organization/roles/{role_id}` | `json` | [PHP](examples/administration/org-roles/updateOrganizationRole.php) |
+| `updateOrganizationServiceTierSettings` | `POST /organization/service_tier_settings` | `json` | [PHP](examples/administration/organization-service-tier-settings/updateOrganizationServiceTierSettings.php) |
 | `updateOrganizationSpendAlert` | `POST /organization/spend_alerts/{alert_id}` | `json` | [PHP](examples/administration/org-spend-alerts/updateOrganizationSpendAlert.php) |
 | `updateOrganizationSpendLimit` | `POST /organization/spend_limit` | `json` | [PHP](examples/administration/org-spend-limits/updateOrganizationSpendLimit.php) |
 | `updateProjectApiKey` | `POST /organization/projects/{project_id}/api_keys/{api_key_id}` | `json` | [PHP](examples/administration/project-api-keys/updateProjectApiKey.php) |
 | `updateProjectDataRetention` | `POST /organization/projects/{project_id}/data_retention` | `json` | [PHP](examples/administration/project-data-retention/updateProjectDataRetention.php) |
+| `updateProjectHealthAlertRule` | `POST /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}` | `json` | [PHP](examples/administration/project-health-alerts/updateProjectHealthAlertRule.php) |
 | `updateProjectRole` | `POST /projects/{project_id}/roles/{role_id}` | `json` | [PHP](examples/administration/project-roles/updateProjectRole.php) |
 | `updateProjectServiceAccount` | `POST /organization/projects/{project_id}/service_accounts/{service_account_id}` | `json` | [PHP](examples/administration/project-service-accounts/updateProjectServiceAccount.php) |
 | `updateProjectServiceTierSettings` | `POST /organization/projects/{project_id}/service_tier_settings` | `json` | [PHP](examples/administration/project-service-tier-settings/updateProjectServiceTierSettings.php) |
@@ -477,6 +499,9 @@ Creating and listing prewarmed environments requires access to the Agents prewar
 | `createAgentEnvironment` | `POST /agents/environments` | `json` | [PHP](examples/agents/environments/createAgentEnvironment.php) |
 | `createAgentEnvironmentFile` | `POST /agents/environments/{environment_id}/files` | `json` | [PHP](examples/agents/environments/createAgentEnvironmentFile.php) |
 | `createAgentEnvironmentTemplate` | `POST /agents/environments/templates` | `json` | [PHP](examples/agents/environment-templates/createAgentEnvironmentTemplate.php) |
+| `createAgentHistoryStore` | `POST /agents/history_stores` | `json` | [PHP](examples/agents/history-stores/createAgentHistoryStore.php) |
+| `createAgentMemoryNote` | `POST /agents/memory_stores/{store_id}/notes` | `json` | [PHP](examples/agents/memory-stores/createAgentMemoryNote.php) |
+| `createAgentMemoryStore` | `POST /agents/memory_stores` | `json` | [PHP](examples/agents/memory-stores/createAgentMemoryStore.php) |
 | `createAgentSession` | `POST /agents/sessions` | `json` | [PHP](examples/agents/sessions/createAgentSession.php) |
 | `createAgentSessionEvents` | `POST /agents/sessions/{session_id}/events` | `json` | [PHP](examples/agents/sessions/createAgentSessionEvents.php) |
 | `createVault` | `POST /vaults` | `json` | [PHP](examples/agents/vaults/createVault.php) |
@@ -484,6 +509,8 @@ Creating and listing prewarmed environments requires access to the Agents prewar
 | `deleteAgent` | `DELETE /agents/{agent_id}` | `none` | [PHP](examples/agents/definitions/deleteAgent.php) |
 | `deleteAgentAutomation` | `DELETE /agents/automations/{automation_id}` | `none` | [PHP](examples/agents/automations/deleteAgentAutomation.php) |
 | `deleteAgentEnvironmentTemplate` | `DELETE /agents/environments/templates/{environment_template_id}` | `none` | [PHP](examples/agents/environment-templates/deleteAgentEnvironmentTemplate.php) |
+| `deleteAgentHistoryStore` | `DELETE /agents/history_stores/{store_id}` | `none` | [PHP](examples/agents/history-stores/deleteAgentHistoryStore.php) |
+| `deleteAgentMemoryNote` | `DELETE /agents/memory_stores/{store_id}/notes/{note_id}` | `none` | [PHP](examples/agents/memory-stores/deleteAgentMemoryNote.php) |
 | `deleteAgentSession` | `DELETE /agents/sessions/{session_id}` | `none` | [PHP](examples/agents/sessions/deleteAgentSession.php) |
 | `deleteAgentSessionArtifact` | `DELETE /agents/sessions/{session_id}/artifacts/{artifact_id}` | `none` | [PHP](examples/agents/artifacts/deleteAgentSessionArtifact.php) |
 | `deleteVault` | `DELETE /vaults/{vault_id}` | `none` | [PHP](examples/agents/vaults/deleteVault.php) |
@@ -493,6 +520,10 @@ Creating and listing prewarmed environments requires access to the Agents prewar
 | `listAgentEnvironmentFiles` | `GET /agents/environments/{environment_id}/files` | `none` | [PHP](examples/agents/environments/listAgentEnvironmentFiles.php) |
 | `listAgentEnvironmentTemplates` | `GET /agents/environments/templates` | `none` | [PHP](examples/agents/environment-templates/listAgentEnvironmentTemplates.php) |
 | `listAgentEnvironments` | `GET /agents/environments` | `none` | [PHP](examples/agents/environments/listAgentEnvironments.php) |
+| `listAgentHistoryStores` | `GET /agents/history_stores` | `none` | [PHP](examples/agents/history-stores/listAgentHistoryStores.php) |
+| `listAgentHistoryStoreSessions` | `GET /agents/history_stores/{store_id}/sessions` | `none` | [PHP](examples/agents/history-stores/listAgentHistoryStoreSessions.php) |
+| `listAgentMemoryNotes` | `GET /agents/memory_stores/{store_id}/notes` | `none` | [PHP](examples/agents/memory-stores/listAgentMemoryNotes.php) |
+| `listAgentMemoryStores` | `GET /agents/memory_stores` | `none` | [PHP](examples/agents/memory-stores/listAgentMemoryStores.php) |
 | `listAgentSessionArtifacts` | `GET /agents/sessions/{session_id}/artifacts` | `none` | [PHP](examples/agents/artifacts/listAgentSessionArtifacts.php) |
 | `listAgentSessionItems` | `GET /agents/sessions/{session_id}/items` | `none` | [PHP](examples/agents/sessions/listAgentSessionItems.php) |
 | `listAgentSessionSubagentItems` | `GET /agents/sessions/{session_id}/subagents/{subagent_id}/items` | `none` | [PHP](examples/agents/subagents/listAgentSessionSubagentItems.php) |
@@ -513,6 +544,9 @@ Creating and listing prewarmed environments requires access to the Agents prewar
 | `retrieveAgentAutomationInvocation` | `GET /agents/automations/{automation_id}/invocations/{invocation_id}` | `none` | [PHP](examples/agents/automations/retrieveAgentAutomationInvocation.php) |
 | `retrieveAgentEnvironment` | `GET /agents/environments/{environment_id}` | `none` | [PHP](examples/agents/environments/retrieveAgentEnvironment.php) |
 | `retrieveAgentEnvironmentTemplate` | `GET /agents/environments/templates/{environment_template_id}` | `none` | [PHP](examples/agents/environment-templates/retrieveAgentEnvironmentTemplate.php) |
+| `retrieveAgentHistoryStore` | `GET /agents/history_stores/{store_id}` | `none` | [PHP](examples/agents/history-stores/retrieveAgentHistoryStore.php) |
+| `retrieveAgentMemoryNote` | `GET /agents/memory_stores/{store_id}/notes/{note_id}` | `none` | [PHP](examples/agents/memory-stores/retrieveAgentMemoryNote.php) |
+| `retrieveAgentMemoryStore` | `GET /agents/memory_stores/{store_id}` | `none` | [PHP](examples/agents/memory-stores/retrieveAgentMemoryStore.php) |
 | `retrieveAgentSession` | `GET /agents/sessions/{session_id}` | `none` | [PHP](examples/agents/sessions/retrieveAgentSession.php) |
 | `retrieveAgentSessionArtifact` | `GET /agents/sessions/{session_id}/artifacts/{artifact_id}` | `none` | [PHP](examples/agents/artifacts/retrieveAgentSessionArtifact.php) |
 | `retrieveAgentSessionArtifactContent` | `GET /agents/sessions/{session_id}/artifacts/{artifact_id}/content` | `none` | [PHP](examples/agents/artifacts/retrieveAgentSessionArtifactContent.php) |
@@ -526,6 +560,9 @@ Creating and listing prewarmed environments requires access to the Agents prewar
 | `updateAgent` | `POST /agents/{agent_id}` | `json` | [PHP](examples/agents/definitions/updateAgent.php) |
 | `updateAgentAutomation` | `POST /agents/automations/{automation_id}` | `json` | [PHP](examples/agents/automations/updateAgentAutomation.php) |
 | `updateAgentEnvironmentTemplate` | `POST /agents/environments/templates/{environment_template_id}` | `json` | [PHP](examples/agents/environment-templates/updateAgentEnvironmentTemplate.php) |
+| `updateAgentHistoryStore` | `POST /agents/history_stores/{store_id}` | `json` | [PHP](examples/agents/history-stores/updateAgentHistoryStore.php) |
+| `updateAgentMemoryNote` | `POST /agents/memory_stores/{store_id}/notes/{note_id}` | `json` | [PHP](examples/agents/memory-stores/updateAgentMemoryNote.php) |
+| `updateAgentMemoryStore` | `POST /agents/memory_stores/{store_id}` | `json` | [PHP](examples/agents/memory-stores/updateAgentMemoryStore.php) |
 | `updateAgentSession` | `POST /agents/sessions/{session_id}` | `json` | [PHP](examples/agents/sessions/updateAgentSession.php) |
 | `updateVault` | `POST /vaults/{vault_id}` | `json` | [PHP](examples/agents/vaults/updateVault.php) |
 
@@ -627,9 +664,9 @@ The legacy audio translation endpoint is scheduled to shut down on February 26, 
 
 ### Evals (Deprecated)
 
-The Evals API is read-only and is scheduled to shut down on November 30, 2026. SDK methods are retained
-for compatibility, but Evals write requests are no longer supported upstream. Migrate to
-[Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+OpenAI reports that hosted Evals shut down on November 30, 2026. The list endpoint still responded during
+verification, so the deprecated SDK methods remain for compatibility. Do not rely on continued availability;
+see [OpenAI's migration guide](https://developers.openai.com/api/docs/guides/evals).
 
 | SDK method | HTTP route | Request body | Example |
 | --- | --- | --- | --- |
@@ -843,11 +880,10 @@ Assistants/Threads/Runs/Messages, deprecated Realtime session-token routes, DALL
 API. Use Responses and Conversations instead of Assistants, and Realtime client-secret methods instead of the old
 session-token routes.
 
-The self-serve fine-tuning routes remain temporarily available and are marked deprecated because eligible existing
-customers can still use them during OpenAI's transition. Evals methods are also marked deprecated: the platform
-becomes read-only on October 31, 2026 and shuts down on November 30, 2026. See OpenAI's
-[deprecation schedule](https://developers.openai.com/api/docs/deprecations) and the [migration notes](CHANGELOG.md)
-before upgrading.
+The self-serve fine-tuning routes are deprecated. OpenAI now lists December 15, 2026 as the cutoff for creating
+new self-serve jobs. Fine-tuned models remain available for inference until their base models retire.
+See OpenAI's [deprecation schedule](https://developers.openai.com/api/docs/deprecations) and the
+[changelog](CHANGELOG.md) before upgrading.
 
 ## Development
 

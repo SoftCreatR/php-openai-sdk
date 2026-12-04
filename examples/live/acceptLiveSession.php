@@ -25,7 +25,7 @@ OpenAIFactory::request(
     ],
     [
         'session' => [
-            'model' => 'gpt-live-1',
+            'model' => 'gpt-live-1.1',
         ],
     ],
 );

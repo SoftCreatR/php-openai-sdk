@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 4.5.0 - 2026-12-04
+
+### Added
+
+- Added Agents history stores, memory stores, and memory note operations.
+- Added Admin API methods for organization profiles, API key creation policies, organization service tiers,
+  and organization and project health alerts and alert rules.
+- Added grouped PHP examples for the new routes.
+
+### Changed
+
+- Updated the Live examples to use `gpt-live-1.1` and documented the new self-serve fine-tuning cutoff.
+- Encode boolean query parameters as `true` and `false` so filters such as `enabled` and `include_archived` work.
+- Documented OpenAI's Evals shutdown notice. Evals methods remain deprecated for compatibility because
+  the list endpoint still responded during verification.
+
 ## 4.4.0 - 2026-11-19
 
 ### Added

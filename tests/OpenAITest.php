@@ -904,6 +904,69 @@ final class OpenAITest extends TestCase
     /**
      * @throws Throwable
      */
+    public function testDeletesAgentMemoryNoteWithExpectedRevision(): void
+    {
+        $this->sendRequestMock(function (RequestInterface $request) {
+            $this->assertSame('DELETE', $request->getMethod());
+            $this->assertSame('/v1/agents/memory_stores/store_123/notes/note_123', $request->getUri()->getPath());
+            $this->assertSame('expected_revision=3', $request->getUri()->getQuery());
+            $this->assertSame('agents=v1', $request->getHeaderLine('OpenAI-Beta'));
+            $this->assertSame('', (string) $request->getBody());
+
+            return new Response(200, [], '{}');
+        });
+
+        $this->openAI->deleteAgentMemoryNote([
+            'store_id' => 'store_123',
+            'note_id' => 'note_123',
+            'expected_revision' => 3,
+        ]);
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function testUpdatesProjectHealthAlertRuleUsingExpectedVersion(): void
+    {
+        $this->sendRequestMock(function (RequestInterface $request) {
+            $this->assertSame('POST', $request->getMethod());
+            $this->assertSame('/v1/organization/projects/proj_123/health/alert_rules/rule_123', $request->getUri()->getPath());
+            $this->assertSame('application/json', $request->getHeaderLine('Content-Type'));
+            $this->assertSame('{"expected_version":2,"enabled":false}', (string) $request->getBody());
+
+            return new Response(200, [], '{}');
+        });
+
+        $this->assertTrue(OpenAIURLBuilder::getEndpoint('updateProjectHealthAlertRule')['admin']);
+        $this->openAI->updateProjectHealthAlertRule([
+            'project_id' => 'proj_123',
+            'alert_rule_id' => 'rule_123',
+            'expected_version' => 2,
+            'enabled' => false,
+        ]);
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function testSerializesBooleanQueryParametersAsLiteralStrings(): void
+    {
+        $queries = [];
+        $this->sendRequestMock(static function (RequestInterface $request) use (&$queries) {
+            $queries[] = $request->getUri()->getQuery();
+
+            return new Response(200, [], '{}');
+        });
+
+        $this->openAI->listOrganizationHealthAlertRules(['enabled' => false, 'limit' => 10]);
+        $this->openAI->listProjects(['include_archived' => true]);
+
+        $this->assertSame(['enabled=false&limit=10', 'include_archived=true'], $queries);
+    }
+
+    /**
+     * @throws Throwable
+     */
     public function testCreatesWorkloadIdentityFederationRule(): void
     {
         $payload = [

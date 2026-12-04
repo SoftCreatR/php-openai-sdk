@@ -154,6 +154,25 @@ class OpenAIURLBuilder
         'cancelVectorStoreFileBatch' => ['method' => self::HTTP_METHOD_POST, 'path' => '/vector_stores/{vector_store_id}/file_batches/{batch_id}/cancel', 'category' => 'vector_stores', 'body' => 'none'],
         'listVectorStoreFilesInBatch' => ['method' => self::HTTP_METHOD_GET, 'path' => '/vector_stores/{vector_store_id}/file_batches/{batch_id}/files', 'category' => 'vector_stores', 'body' => 'none'],
 
+        // Agents History Stores (beta)
+        'createAgentHistoryStore' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/history_stores', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'listAgentHistoryStores' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/history_stores', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'retrieveAgentHistoryStore' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/history_stores/{store_id}', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'updateAgentHistoryStore' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/history_stores/{store_id}', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'deleteAgentHistoryStore' => ['method' => self::HTTP_METHOD_DELETE, 'path' => '/agents/history_stores/{store_id}', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'listAgentHistoryStoreSessions' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/history_stores/{store_id}/sessions', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+
+        // Agents Memory Stores (beta)
+        'createAgentMemoryStore' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/memory_stores', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'listAgentMemoryStores' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/memory_stores', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'retrieveAgentMemoryStore' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/memory_stores/{store_id}', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'updateAgentMemoryStore' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/memory_stores/{store_id}', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'createAgentMemoryNote' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/memory_stores/{store_id}/notes', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'listAgentMemoryNotes' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/memory_stores/{store_id}/notes', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'retrieveAgentMemoryNote' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/memory_stores/{store_id}/notes/{note_id}', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'updateAgentMemoryNote' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/memory_stores/{store_id}/notes/{note_id}', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+        'deleteAgentMemoryNote' => ['method' => self::HTTP_METHOD_DELETE, 'path' => '/agents/memory_stores/{store_id}/notes/{note_id}', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
+
         // Agents (beta)
         'createAgentAutomation' => ['method' => self::HTTP_METHOD_POST, 'path' => '/agents/automations', 'category' => 'agents', 'body' => 'json', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
         'listAgentAutomations' => ['method' => self::HTTP_METHOD_GET, 'path' => '/agents/automations', 'category' => 'agents', 'body' => 'none', 'headers' => ['OpenAI-Beta' => 'agents=v1']],
@@ -246,6 +265,34 @@ class OpenAIURLBuilder
         // Workload Identity Federation
         'exchangeWorkloadIdentityToken' => ['method' => self::HTTP_METHOD_POST, 'path' => '/oauth/token', 'category' => 'workload_identity', 'body' => 'json', 'origin' => 'auth.openai.com', 'basePath' => '/', 'authenticated' => false],
         'exchangeX509WorkloadIdentityToken' => ['method' => self::HTTP_METHOD_POST, 'path' => '/oauth/token', 'category' => 'workload_identity', 'body' => 'json', 'origin' => 'mtls.auth.openai.com', 'basePath' => '/', 'authenticated' => false],
+
+        // Organization Profile
+        'retrieveOrganizationProfile' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'updateOrganizationProfile' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+
+        // Organization Service Tier Settings
+        'retrieveOrganizationServiceTierSettings' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/service_tier_settings', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'updateOrganizationServiceTierSettings' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization/service_tier_settings', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+
+        // Organization API Key Settings
+        'retrieveOrganizationApiKeySettings' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/api_key_settings', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'updateOrganizationApiKeySettings' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization/api_key_settings', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+
+        // Organization Health Alerts
+        'retrieveOrganizationHealthAlert' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/health/alerts/{alert_id}', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'createOrganizationHealthAlertRule' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization/health/alert_rules', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+        'listOrganizationHealthAlertRules' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/health/alert_rules', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'retrieveOrganizationHealthAlertRule' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/health/alert_rules/{alert_rule_id}', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'updateOrganizationHealthAlertRule' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization/health/alert_rules/{alert_rule_id}', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+        'deleteOrganizationHealthAlertRule' => ['method' => self::HTTP_METHOD_DELETE, 'path' => '/organization/health/alert_rules/{alert_rule_id}', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+
+        // Project Health Alerts
+        'retrieveProjectHealthAlert' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/projects/{project_id}/health/alerts/{alert_id}', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'createProjectHealthAlertRule' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization/projects/{project_id}/health/alert_rules', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+        'listProjectHealthAlertRules' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/projects/{project_id}/health/alert_rules', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'retrieveProjectHealthAlertRule' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}', 'category' => 'administration', 'body' => 'none', 'admin' => true],
+        'updateProjectHealthAlertRule' => ['method' => self::HTTP_METHOD_POST, 'path' => '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}', 'category' => 'administration', 'body' => 'json', 'admin' => true],
+        'deleteProjectHealthAlertRule' => ['method' => self::HTTP_METHOD_DELETE, 'path' => '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}', 'category' => 'administration', 'body' => 'none', 'admin' => true],
 
         // Admin API Keys
         'listAuditLogs' => ['method' => self::HTTP_METHOD_GET, 'path' => '/organization/audit_logs', 'category' => 'administration', 'body' => 'none', 'admin' => true],

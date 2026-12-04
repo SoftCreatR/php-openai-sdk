@@ -23,7 +23,7 @@ OpenAIFactory::request(
     [],
     [
         'session' => [
-            'model' => 'gpt-live-1',
+            'model' => 'gpt-live-1.1',
             'instructions' => 'Be concise and ask for clarification when needed.',
         ],
         'transport' => [
